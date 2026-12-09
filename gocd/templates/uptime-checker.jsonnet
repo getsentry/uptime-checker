@@ -19,7 +19,7 @@ local pipedream_config = {
     stage: 'deploy-primary',
     elastic_profile_id: 'uptime-checker',
   },
-  // s4s2 has no uptime-checker POPs yet, so exclude it until it does (kept in sync with ops/gocd/templates/uptime-checker-k8s.jsonnet)
+  // s4s2 has no uptime-checker POPs yet, so exclude it until it does
   exclude_regions: ['s4s2', 'customer-1', 'customer-2', 'customer-3', 'customer-4', 'customer-6', 'customer-7'],
 };
 
