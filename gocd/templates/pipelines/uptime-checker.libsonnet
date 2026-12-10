@@ -1,8 +1,5 @@
 local gocdtasks = import 'github.com/getsentry/gocd-jsonnet/libs/gocd-tasks.libsonnet';
 
-// IMPORTANT: Keep these configuration maps in sync between this file and
-// ops/gocd/templates/pipelines/uptime-checker-k8s.libsonnet
-
 local region_pops = {
   de: [
     'de',  // main cluster
@@ -50,21 +47,12 @@ local deploy_canary_stage(pops) = {
           GITHUB_APP_PRIVATE_KEY: '{{SECRET:[devinfra-github][private_key]}}',
           SENTRY_REGION: r,
           LABEL_SELECTOR: 'service=uptime-checker,env=canary',
+          ARGOCD_ONLY: 'true',
+          ARGOCD_SERVICE: 'uptime-checker',
         },
         tasks: [
           gocdtasks.script(importstr '../bash/deploy.sh'),
-          gocdtasks.script(|||
-            eval $(regions-project-env-vars --region="${SENTRY_REGION}")
-            /devinfra/scripts/get-cluster-credentials
-
-            PROD_REPLICAS=$(kubectl get statefulset -l "service=uptime-checker,env=primary" -o jsonpath='{.items[0].spec.replicas}')
-            CANARY_STATEFULSET=$(kubectl get statefulset -l "service=uptime-checker,env=canary" -o jsonpath='{.items[0].metadata.name}')
-            echo "Scaling ${CANARY_STATEFULSET} to ${PROD_REPLICAS} replicas to match production"
-            kubectl scale statefulset ${CANARY_STATEFULSET} --replicas="${PROD_REPLICAS}"
-            echo "Waiting for canary rollout to complete..."
-            kubectl rollout status statefulset/${CANARY_STATEFULSET} --timeout=600s
-            echo "Canary rollout complete"
-          |||),
+          gocdtasks.script(importstr '../bash/scale-up-canary.sh'),
         ],
       }
       for r in pops
@@ -85,6 +73,8 @@ local deploy_primary_stage(pops) = {
           GITHUB_APP_PRIVATE_KEY: '{{SECRET:[devinfra-github][private_key]}}',
           SENTRY_REGION: r,
           LABEL_SELECTOR: 'service=uptime-checker,env=primary',
+          ARGOCD_ONLY: 'true',
+          ARGOCD_SERVICE: 'uptime-checker',
         },
         tasks: [
           gocdtasks.script(importstr '../bash/deploy.sh'),
@@ -105,14 +95,7 @@ local scale_down_canary_stage(pops) = {
           SENTRY_REGION: r,
         },
         tasks: [
-          gocdtasks.script(|||
-            eval $(regions-project-env-vars --region="${SENTRY_REGION}")
-            /devinfra/scripts/get-cluster-credentials
-
-            echo "Scaling canary back down to 0 replicas..."
-            kubectl scale statefulset -l "service=uptime-checker,env=canary" --replicas=0
-            echo "Canary scaled down"
-          |||),
+          gocdtasks.script(importstr '../bash/scale-down-canary.sh'),
         ],
       }
       for r in pops
