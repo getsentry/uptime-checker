@@ -1,3 +1,17 @@
+## 26.12.0
+
+### New Features ✨
+
+- (gocd) Deploy through Argo CD with ARGOCD_ONLY by @tnt-sentry with @sentry-junior in [#560](https://github.com/getsentry/uptime-checker/pull/560)
+
+### Bug Fixes 🐛
+
+- (checker) Block additional reserved IP ranges by @oioki with @claude in [#558](https://github.com/getsentry/uptime-checker/pull/558)
+
+### Internal Changes 🔧
+
+- (dev) Replace pre-commit with prek by @joshuarli in [#556](https://github.com/getsentry/uptime-checker/pull/556)
+
 ## 26.11.0
 
 ### Bug Fixes 🐛
