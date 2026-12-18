@@ -14,7 +14,7 @@ Run `devenv sync`.
 
 # Running Tests
 
-Run `devservices up` then `make test`.
+Run `devservices up` then `make test`. `devservices` comes from [getsentry/setup](https://github.com/getsentry/setup)'s global tools. Without getsentry/setup, install it with `uv tool install devservices`.
 
 # Running with local Sentry
 - Prepare your local development environment by following the guide [here](https://develop.sentry.dev/development-infrastructure/environment/)
@@ -24,7 +24,7 @@ Run `devservices up` then `make test`.
     SENTRY_EVENTSTREAM = "sentry.eventstream.kafka.KafkaEventStream"
     SENTRY_USE_UPTIME = True
 ```
-- If you want to run uptime-checker locally rather than use the prebuilt image:
+- If you want to run uptime-checker locally rather than use the prebuilt image, run this in the uptime-checker checkout:
 ```sh
     devservices toggle uptime-checker local
 
