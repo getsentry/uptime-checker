@@ -1,3 +1,7 @@
+## 26.12.2
+
+- No documented changes.
+
 ## 26.12.1
 
 - No documented changes.
