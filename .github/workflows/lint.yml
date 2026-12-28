@@ -14,8 +14,7 @@ env:
   SECRET_ACCESS: ${{toJSON(secrets.SENTRY_INTERNAL_APP_PRIVATE_KEY != null)}}
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   lint:
@@ -31,15 +30,10 @@ jobs:
           private-key: ${{ secrets.SENTRY_INTERNAL_APP_PRIVATE_KEY }}
 
       - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
-
-      - name: Get changed files
-        id: changes
-        uses: dorny/paths-filter@0bc4621a3135347011ad047f9ecf449bf72ce2bd # v3.0.0
         with:
-          list-files: json
-          filters: |
-            all:
-              - added|modified: '**/*'
+          persist-credentials: false
+          # On PRs, HEAD is a merge commit and HEAD^1 is the base branch, so 2 covers the whole PR.
+          fetch-depth: 2
 
       - uses: astral-sh/setup-uv@884ad927a57e558e7a70b92f2bccf9198a4be546 # v6
         with:
@@ -78,10 +72,9 @@ jobs:
       - name: Install prek
         run: .venv/bin/prek prepare-hooks
 
+      # Skip rustfmt: the Format step already fixed the code, and prek would check the committed version.
       - name: Run prek
-        run: |
-          jq '.[]' --raw-output <<< '${{steps.changes.outputs.all_files}}' |
-            xargs .venv/bin/prek run --files
+        run: .venv/bin/prek run --last-commit --skip rustfmt
 
       - name: Apply any formatting fixed files
         # note: this runs "always" or else it's skipped when prek fails
