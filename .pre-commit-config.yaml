@@ -6,9 +6,9 @@ repos:
     - id: check-merge-conflict
     - id: check-symlinks
     - id: end-of-file-fixer
-      exclude_types: [svg]
+      exclude_types: [svg, rust]
     - id: trailing-whitespace
-      exclude_types: [svg]
+      exclude_types: [svg, rust]
     - id: check-added-large-files
       args: ['--maxkb=1024']
 

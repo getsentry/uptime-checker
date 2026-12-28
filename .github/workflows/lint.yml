@@ -72,8 +72,9 @@ jobs:
       - name: Install prek
         run: .venv/bin/prek prepare-hooks
 
+      # Skip rustfmt: the Format step already fixed the code, and prek would check the committed version.
       - name: Run prek
-        run: .venv/bin/prek run --last-commit
+        run: .venv/bin/prek run --last-commit --skip rustfmt
 
       - name: Apply any formatting fixed files
         # note: this runs "always" or else it's skipped when prek fails
