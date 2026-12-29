@@ -125,7 +125,6 @@ source = { virtual = "." }
 dev = [
     { name = "devservices" },
     { name = "prek" },
-    { name = "sentry-devenv" },
 ]
 
 [package.metadata]
@@ -134,7 +133,6 @@ dev = [
 dev = [
     { name = "devservices", specifier = ">=1.2.1" },
     { name = "prek", specifier = ">=0.5.10" },
-    { name = "sentry-devenv", specifier = ">=1.22.2" },
 ]
 
 [[package]]

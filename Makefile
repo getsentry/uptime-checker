@@ -1,5 +1,11 @@
 SHELL=/bin/bash
 
+setup: ## Install the Rust toolchain, Python tools and git hooks
+	rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update
+	uv sync --locked
+	uv run --locked prek install --prepare-hooks -f
+.PHONY: setup
+
 gocd: ## Build GoCD pipelines
 	rm -rf ./gocd/generated-pipelines
 	mkdir -p ./gocd/generated-pipelines

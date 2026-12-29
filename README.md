@@ -10,7 +10,7 @@ The Makefile defines a few targets: `run` and `run-verbose` run the server (with
 
 # Dependencies
 
-Run `devenv sync`.
+Run `brew bundle`, `direnv allow` and then `make setup`.
 
 # Running Tests
 
